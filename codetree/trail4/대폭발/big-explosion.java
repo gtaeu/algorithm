@@ -32,7 +32,7 @@ public class Main {
                     read[i][j] = board[i][j];
                 }
             }
-            exp++;
+            exp *= 2;
         }
 
         for (int i = 0; i < n; i++) {
