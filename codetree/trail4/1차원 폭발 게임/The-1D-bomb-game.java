@@ -8,57 +8,45 @@ public class Main {
         n = Integer.parseInt(st.nextToken());
         m = Integer.parseInt(st.nextToken());
         arr = new int[n];
-        temp = new int[n];
-        cnt = 0;
 
         for (int i = 0; i < n; i++) {
             arr[i] = Integer.parseInt(br.readLine());
         }
 
-        while (explode());
+        len = n;
+        while(explode());
 
         StringBuilder sb = new StringBuilder();
-        sb.append(arr.length - cnt).append('\n');
-        for (int i = 0; i < arr.length - cnt; i++) {
-            sb.append(arr[i]).append('\n');
+        sb.append(len).append('\n');
+        for (int a : arr) {
+            if (a == 0) break;
+            sb.append(a).append('\n');
         }
-
         System.out.println(sb);
     }
 
     static int n, m;
     static int[] arr, temp;
-    static int cnt;
+    static int len;
 
     static boolean explode() {
-        int l = 0;
         boolean tof = false;
-        int range = arr.length - cnt;
-        while (l < range) {
+        int idx = 0;
+        temp = new int[n];
+        int nl = 0;
+        for (int l = 0; l < len;) {
             int r = l;
-            while (r < range && arr[l] == arr[r]) {
-                r++;
-            }
+            while (r < len && arr[l] == arr[r]) r++;
+
             if (r - l >= m) {
                 tof = true;
-                for (int i = l; i < r; i++) {
-                    arr[i] = 0;
-                }
-                cnt += r - l;
             }
+            else for (int i = l; i < r; i++) temp[idx++] = arr[i];
 
             l = r;
         }
-
-        int idx = 0;
-        Arrays.fill(temp, 0);
-        for (int i = 0; i < arr.length; i++) {
-            if (arr[i] != 0) {
-                temp[idx++] = arr[i];
-            }
-        }
-        for (int i = 0; i < arr.length; i++) arr[i] = temp[i];
-
+        arr = temp;
+        len = idx;
         return tof;
     }
 }
