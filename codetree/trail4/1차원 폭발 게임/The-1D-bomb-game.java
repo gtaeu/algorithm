@@ -35,7 +35,7 @@ public class Main {
         boolean tof = false;
         while (l < arr.length-cnt) {
             int r = l;
-            while (r < arr.length && arr[l] == arr[r]) {
+            while (r < arr.length-cnt && arr[l] == arr[r]) {
                 r++;
             }
             if (r - l >= m) {
