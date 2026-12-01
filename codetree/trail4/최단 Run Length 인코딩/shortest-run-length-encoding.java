@@ -5,33 +5,41 @@ public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String str = br.readLine();
-        int len = str.length();
+        arr = str.toCharArray();
 
-        char[] arr = new char[len * 2];
+        int ans = Integer.MAX_VALUE;
         for (int i = 0; i < arr.length; i++) {
-            arr[i] = str.charAt(i % len);
-        }
-
-        int ans = 20;
-        for (int i = 0; i < len; i++) {
-            StringBuilder sb = new StringBuilder();
-            int cnt = 1;
-            char c = str.charAt(i);
-            for (int j = i+1; j < i + len; j++) {
-                if (arr[j] == arr[j-1]) {
-                    cnt++;
-                    continue;
-                }
-                sb.append(c).append(cnt);
-                cnt = 1;
-                c = arr[j];
-            }
-            sb.append(c).append(cnt);
-            if (ans > sb.length()) {
-                ans = sb.length();
-            }
+            int temp = compress();
+            ans = Math.min(ans, temp);
+            roll();
         }
 
         System.out.println(ans);
+    }
+
+    static char[] arr;
+
+    static int compress() {
+        StringBuilder sb = new StringBuilder();
+        int l = 0;
+
+        while (l < arr.length) {
+            int r = l;
+            while (r < arr.length && arr[l] == arr[r]) {
+                r++;
+            }
+
+            sb.append(arr[l]).append(r-l);
+            l = r;
+        }
+        return sb.length();
+    }
+
+    static void roll() {
+        char temp = arr[arr.length - 1];
+        for (int i = arr.length - 1; i >= 1; i--) {
+            arr[i] = arr[i-1];
+        }
+        arr[0] = temp;
     }
 }
