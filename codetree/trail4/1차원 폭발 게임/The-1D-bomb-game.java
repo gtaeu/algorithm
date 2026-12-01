@@ -34,7 +34,10 @@ public class Main {
         int l = 0;
         boolean tof = false;
         while (l < arr.length) {
-            if (arr[l] == 0) return false;
+            if (arr[l] == 0) {
+                tof = false;
+                break;
+            }
             int r = l;
             while (r < arr.length && arr[l] == arr[r]) {
                 r++;
