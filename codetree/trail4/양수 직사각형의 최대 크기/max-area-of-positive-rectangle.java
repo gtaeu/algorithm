@@ -27,7 +27,7 @@ public class Main {
             }
         }
 
-        int ans = 0;
+        int ans = Integer.MIN_VALUE;
 
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
@@ -43,6 +43,6 @@ public class Main {
             }
         }
 
-        System.out.println(ans);
+        System.out.println(ans == Integer.MIN_VALUE ? -1 : ans);
     }
 }
