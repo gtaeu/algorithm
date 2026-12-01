@@ -33,16 +33,11 @@ public class Main {
     static boolean explode() {
         int l = 0;
         boolean tof = false;
-        while (l < arr.length) {
-            if (arr[l] == 0) {
-                tof = false;
-                break;
-            }
+        while (l < arr.length-cnt) {
             int r = l;
             while (r < arr.length && arr[l] == arr[r]) {
                 r++;
             }
-            
             if (r - l >= m) {
                 tof = true;
                 for (int i = l; i < r; i++) {
