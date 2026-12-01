@@ -5,52 +5,61 @@ public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
-
-        int n = Integer.parseInt(st.nextToken());
-        int m = Integer.parseInt(st.nextToken());
-        int[] arr = new int[n];
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        arr = new int[n];
+        temp = new int[n];
+        cnt = 0;
 
         for (int i = 0; i < n; i++) {
             arr[i] = Integer.parseInt(br.readLine());
         }
 
-        int end = n-1;
-        while (end>=0) {
-            int num = arr[0];
-            int cnt = 1;
-            int exist = 0;
-            for (int i = 1; i < end+1; i++) {
-                if (arr[i] == num) cnt++;
-                else {
-                    if (cnt >= m) {
-                        exist++;
-                        for (int j = i-1-cnt+1; j <= i-1; j++) {
-                            arr[j] = 0;
-                        }
-                    }
-                    cnt = 1;
-                    num = arr[i];
-                }
-            }
-            if (cnt >= m) {
-                exist++;
-                for (int i = 0; i < cnt; i++) {
-                    arr[end-i] = 0;
-                }
-            }
+        while (explode());
 
-            if (exist == 0) break;
-
-            int write = 0;
-            for (int i = 0; i < end + 1; i++) {
-                if (arr[i] != 0) arr[write++] = arr[i];
-            }
-            end = write - 1;
+        StringBuilder sb = new StringBuilder();
+        sb.append(arr.length - cnt).append('\n');
+        for (int i = 0; i < arr.length - cnt; i++) {
+            sb.append(arr[i]).append('\n');
         }
 
-        System.out.println(end+1);
-        for (int i = 0; i < end + 1; i++) {
-            System.out.println(arr[i]);
+        System.out.println(sb);
+    }
+
+    static int n, m;
+    static int[] arr, temp;
+    static int cnt;
+
+    static boolean explode() {
+        int l = 0;
+        boolean tof = false;
+        while (l < arr.length) {
+            if (arr[l] == 0) return false;
+            int r = l;
+            while (r < arr.length && arr[l] == arr[r]) {
+                r++;
+            }
+            
+            if (r - l >= m) {
+                tof = true;
+                for (int i = l; i < r; i++) {
+                    arr[i] = 0;
+                }
+                cnt += r - l;
+            }
+
+            l = r;
         }
+
+        int idx = 0;
+        Arrays.fill(temp, 0);
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != 0) {
+                temp[idx++] = arr[i];
+            }
+        }
+        for (int i = 0; i < arr.length; i++) arr[i] = temp[i];
+
+        return tof;
     }
 }
