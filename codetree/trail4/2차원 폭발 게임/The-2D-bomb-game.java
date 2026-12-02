@@ -25,7 +25,6 @@ public class Main {
         while (k-- > 0) {
             explodeAll();
             rotate();
-            build();
         }
 
         explodeAll();
@@ -54,8 +53,6 @@ public class Main {
         boolean exploded = false;
 
         for (int i = 0; i < n; i++) {
-            // vals[i] = board[n-1 -i][col];
-            // if (board[n-1 - i][col] != 0) len++;
             int v = board[n-1-i][col];
             if (v != 0) vals[len++] = v;
         }
@@ -92,26 +89,5 @@ public class Main {
             }
         }
         board = next;
-    }
-
-    static void build() {
-        for (int col = 0; col < n; col++) {
-            int[] vals = new int[n];
-            for (int i = 0; i < n; i++) {
-                vals[i] = board[n-1-i][col];
-            }
-
-            int idx = 0;
-            for (int i = 0; i < n; i++) {
-                if (vals[i] != 0) vals[idx++] = vals[i];
-            }
-            for (int i = idx; i < n; i++) {
-                vals[i] = 0;
-            }
-
-            for (int i = 0; i < n; i++) {
-                board[n-1-i][col] = vals[i];
-            }
-        }
     }
 }
