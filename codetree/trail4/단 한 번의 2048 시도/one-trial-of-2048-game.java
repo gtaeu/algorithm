@@ -49,28 +49,31 @@ public class Main {
         board = next;
     }
 
-    static void compute(int col) {
-        int l = 0;
-        int idx = 0;
-        while (l < 4) {
-            if (board[l][col] == 0) break;
 
+    // (위에서부터 채워진) 열을 받아서 연속이 2개인 부분을 합친다
+    static void compute(int c) {
+        int[] next = new int[4];
+        int nl = 0;
+        int l = 0;
+
+        while (l < 4 && board[l][c] != 0) {
             int r = l;
-            while (r - l < 2 && r < 4 && board[l][col] == board[r][col]) {
+
+            while (r < 4 && board[r][c] == board[l][c] && (r - l < 2)) {
                 r++;
             }
 
-            if (r - l == 2) {
-                board[idx++][col] = board[l][col] * 2;
-                board[r-1][col] = 0;
+            if (r-l == 2) {
+                next[nl++] = board[l][c] * 2;
             }
             else {
-                board[idx++][col] = board[l][col];
+                next[nl++] = board[l][c];
             }
 
             l = r;
         }
-        for (int i = idx; idx < 4; idx++) board[idx][col] = 0;
+
+        for (int i = 0; i < 4; i++) board[i][c] = next[i];
     }
 
     static void build() {
@@ -79,9 +82,7 @@ public class Main {
             for (int i = 0; i < 4; i++) {
                 if (board[i][col] != 0) board[idx++][col] = board[i][col];
             }
-            for (int i = idx; i < 4; i++) {
-                board[i][col] = 0;
-            }
+            for (int i = idx; i < 4; i++) board[i][col] = 0;
         }
     }
 }
