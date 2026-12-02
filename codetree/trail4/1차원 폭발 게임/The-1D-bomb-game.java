@@ -2,51 +2,64 @@ import java.util.*;
 import java.io.*;
 
 public class Main {
+
+    static int n, m, len;
+    static int[] arr;
+
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
+
         n = Integer.parseInt(st.nextToken());
         m = Integer.parseInt(st.nextToken());
         arr = new int[n];
+        len = n;
 
         for (int i = 0; i < n; i++) {
             arr[i] = Integer.parseInt(br.readLine());
         }
 
-        len = n;
         while(explode());
 
         StringBuilder sb = new StringBuilder();
-        sb.append(len).append('\n');
-        for (int a : arr) {
-            if (a == 0) break;
-            sb.append(a).append('\n');
+        sb.append(len);
+        if (len != 0) sb.append('\n');
+        for (int i = 0; i < len; i++) {
+            sb.append(arr[i]);
+            if (i != len-1) sb.append('\n');
         }
+
         System.out.println(sb);
     }
-
-    static int n, m;
-    static int[] arr, temp;
-    static int len;
-
+    
     static boolean explode() {
-        boolean tof = false;
-        int idx = 0;
-        temp = new int[n];
+        int l = 0;
+        int[] next = new int[n];
         int nl = 0;
-        for (int l = 0; l < len;) {
+        boolean exploded = false;
+
+        while (l < len) {
             int r = l;
-            while (r < len && arr[l] == arr[r]) r++;
+
+            while (r < len && arr[r] == arr[l]) r++;
 
             if (r - l >= m) {
-                tof = true;
+                exploded = true;
             }
-            else for (int i = l; i < r; i++) temp[idx++] = arr[i];
+            else {
+                for (int i = l; i < r; i++) {
+                    next[nl++] = arr[i];
+                }
+            }
 
             l = r;
         }
-        arr = temp;
-        len = idx;
-        return tof;
+
+        if (exploded) {
+            len = nl;
+            for (int i = 0; i < n; i++) arr[i] = next[i];
+        }
+
+        return exploded;
     }
 }
