@@ -54,8 +54,10 @@ public class Main {
         boolean exploded = false;
 
         for (int i = 0; i < n; i++) {
-            vals[i] = board[n-1 -i][col];
-            if (board[n-1 - i][col] != 0) len++;
+            // vals[i] = board[n-1 -i][col];
+            // if (board[n-1 - i][col] != 0) len++;
+            int v = board[n-1-i][col];
+            if (v != 0) vals[len++] = v;
         }
 
         int l = 0;
