@@ -9,7 +9,6 @@ public class Main {
     static int[] dc = {0, 0, -1, 1};
     static int r, c, t;
     static ArrayDeque<int[]> deque;
-    static HashSet<Integer> set; 
 
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -32,8 +31,6 @@ public class Main {
         t = 0;
         deque = new ArrayDeque<>();
         deque.addLast(new int[]{0, 0});
-        set = new HashSet<>();
-        set.add(0);
         
 
         A : for (int p = 0; p < k; p++) {
@@ -54,7 +51,6 @@ public class Main {
                 if (board[nr][nc] == 2) {
                     board[nr][nc] = 1;
                     deque.addFirst(new int[]{nr, nc});
-                    set.add(nr * n + nc);
                     t++;
                 }
                 else if (board[nr][nc] == 1) {
@@ -70,11 +66,9 @@ public class Main {
                 }
                 else {
                     int[] temp = deque.pollLast();
-                    set.remove(temp[0] * n + temp[1]);
                     board[temp[0]][temp[1]] = 0;
 
                     deque.addFirst(new int[]{nr, nc});
-                    set.add(nr * n + nc);
                     board[nr][nc] = 1;
                     t++;
                 }
