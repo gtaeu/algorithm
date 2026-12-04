@@ -35,7 +35,7 @@ public class Main {
                 marbles[idx++] = new int[]{r, c, d};
             }
 
-            int count = n * n;
+            int count = n * 2;
             while (count-- > 0) {
                 // StringBuilder sb = new StringBuilder();
                 // for (int[][] rows : board) {
