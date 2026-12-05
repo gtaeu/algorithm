@@ -43,13 +43,14 @@ public class Main {
                 t++;
                 continue;
             }
-
+            visited[r][c][d] = 1;
+            
             if (board[nr][nc] == '#') {
                 d = (d + 4 - 1) % 4;
                 continue;
             }
 
-            visited[r][c][d] = 1;
+            
 
             int nnr = nr + dr[(d+1)%4];
             int nnc = nc + dc[(d+1)%4];
