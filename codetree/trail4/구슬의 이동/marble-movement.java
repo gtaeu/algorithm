@@ -84,7 +84,7 @@ public class Main {
                             temp.add(m);
                         }
                     }
-                    temp.sort((o1, o2) -> o1[3] == o2[3] ? Integer.compare(o2[0], o1[0]) : Integer.compare(o1[3], o2[3]));
+                    temp.sort((o1, o2) -> o1[3] == o2[3] ? Integer.compare(o2[0], o1[0]) : Integer.compare(o2[3], o1[3]));
                     int idx = temp.size()-1;
                     while (copy[i][j] > k) {
                         temp.get(idx--)[5] = 0;
