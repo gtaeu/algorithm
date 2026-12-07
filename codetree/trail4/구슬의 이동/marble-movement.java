@@ -34,6 +34,8 @@ public class Main {
         }
 
         while (t-- > 0) {
+            for (int[] row : copy) Arrays.fill(row, 0);
+
             for (int[] m : marbles) {
                 if (m[5] == 0) continue;
 
@@ -62,6 +64,7 @@ public class Main {
             }
 
             build();
+
         }
 
         int ans = 0;
