@@ -37,7 +37,7 @@ public class Main {
             int t = 0;
             while (len > 1 && cnt-- > 0) {
                 t++;
-                HashSet<int[]> set = new HashSet<>();
+                HashSet<Integer> set = new HashSet<>();
                 for (int[] m : marbles) {
                     if (m[5] == 0) continue;
 
@@ -60,17 +60,17 @@ public class Main {
 
                     copy[m[1]][m[2]]++;
                     if (copy[m[1]][m[2]] > 1) {
-                        set.add(new int[]{m[1], m[2]});
+                        set.add(m[1] * 10000 + m[2]);
                     }
                 }
 
-                for (int[] loc : set) {
-                    int r = loc[0];
-                    int c = loc[1];
+                for (int loc : set) {
                     int[] o = null;
 
                     for (int[] m : marbles) {
-                        if (r == m[1] && c == m[2]) {
+                        if (m[5] == 0) continue;
+
+                        if (m[1]*10000 + m[2] == loc) {
                             if (o == null) {
                                 o = m;
                             }
