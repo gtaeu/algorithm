@@ -54,19 +54,19 @@ public class Main {
                     m[1] = nr;
                     m[2] = nc;
 
-                    if (map.containsKey(nr * 4000 + nc)) {
+                    if (map.containsKey(nr * 10000 + nc)) {
                         ans = t;
                         cnt--;
-                        int[] o = map.get(nr * 4000 + nc);
+                        int[] o = map.get(nr * 10000 + nc);
                         int res = getWinner(o, m);
                         if (res == 1) {
-                            map.put(nr * 4000 + nc, m);
+                            map.put(nr * 10000 + nc, m);
                             o[5] = 0;
                         }
                         else m[5] = 0;
                     }
                     else {
-                        map.put(nr * 4000 + nc, m);
+                        map.put(nr * 10000 + nc, m);
                     }
                 }
 
