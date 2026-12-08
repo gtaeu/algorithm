@@ -14,8 +14,8 @@ public class Main {
         while (T-- > 0) {
             int n = Integer.parseInt(br.readLine());
             int[][] marbles = new int[n][6];
-            HashMap<String, ArrayList<int[]>> map = new HashMap<>();
-            int maxR = -1000, minR = 1000, maxC = -1000, minC = 1000;
+            HashMap<Integer, int[]> map = new HashMap<>();
+            int maxR = -2000, minR = 2000, maxC = -2000, minC = 2000;
             for (int i = 0; i < n; i++) {
                 st = new StringTokenizer(br.readLine());
                 int r = Integer.parseInt(st.nextToken());
@@ -25,7 +25,6 @@ public class Main {
                 r *= 2; c *= 2;
                 int[] m = new int[]{i+1, r, c, w, d, 1};
                 marbles[i] = m; // 번호,r,c,무게,방향,생존
-                map.computeIfAbsent(r + " " + c, k -> new ArrayList<>()).add(m);
                 maxR = Math.max(maxR, r);
                 minR = Math.min(minR, r);
                 maxC = Math.max(maxC, c);
@@ -38,12 +37,16 @@ public class Main {
             int cnt = n;
 
             while (maxDiff-- > 0) {
-                if (cnt <= 1) break;
                 map.clear();
+                t++;
                 for (int[] m : marbles) {
                     if (m[5] == 0) continue;
 
-                    int num = m[0], r = m[1], c = m[2], w = m[3], d = m[4];
+                    int num = m[0];
+                    int r = m[1];
+                    int c = m[2];
+                    int w = m[3];
+                    int d = m[4];
 
                     int nr = r + dr[d];
                     int nc = c + dc[d];
@@ -51,77 +54,40 @@ public class Main {
                     m[1] = nr;
                     m[2] = nc;
 
-                    if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
-                        m[5] = 0;
-                        cnt--;
-                        continue;
-                    }
-
-                    map.computeIfAbsent(nr + " " + nc, k -> new ArrayList<>()).add(m);
-                }
-
-                t++;
-
-                for (String k : map.keySet()) {
-                    if (map.get(k).size() > 1) {
+                    if (map.containsKey(nr * 4000 + nc)) {
                         ans = t;
-                        ArrayList<int[]> temp = map.get(k);
-                        temp.sort((o1, o2) -> o1[3] == o2[3] ? Integer.compare(o2[0], o1[0]) : Integer.compare(o2[3], o1[3]));
-                        for (int i = 1; i < temp.size(); i++) {
-                            temp.get(i)[5] = 0;
-                            cnt--;
-                        }
-                    }
-                }
-                
-                if (cnt <= 1) break;
-                map.clear();
-                for (int[] m : marbles) {
-                    if (m[5] == 0) continue;
-
-                    int num = m[0], r = m[1], c = m[2], w = m[3], d = m[4];
-
-                    int nr = r + dr[d];
-                    int nc = c + dc[d];
-
-                    m[1] = nr;
-                    m[2] = nc;
-
-                    if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
-                        m[5] = 0;
                         cnt--;
-                        continue;
-                    }
-
-                    map.computeIfAbsent(nr + " " + nc, k -> new ArrayList<>()).add(m);
-                }
-
-                t++;
-
-                for (String k : map.keySet()) {
-                    if (map.get(k).size() > 1) {
-                        ans = t;
-                        ArrayList<int[]> temp = map.get(k);
-                        temp.sort((o1, o2) -> o1[3] == o2[3] ? Integer.compare(o2[0], o1[0]) : Integer.compare(o2[3], o1[3]));
-                        for (int i = 1; i < temp.size(); i++) {
-                            temp.get(i)[5] = 0;
-                            cnt--;
+                        int[] o = map.get(nr * 4000 + nc);
+                        int res = getWinner(o, m);
+                        if (res == 1) {
+                            map.put(nr * 4000 + nc, m);
+                            o[5] = 0;
                         }
+                        else m[5] = 0;
+                    }
+                    else {
+                        map.put(nr * 4000 + nc, m);
                     }
                 }
 
-                int[][] next = new int[cnt][6];
+                int[][] next = new int[cnt][];
                 int nl = 0;
-                for (ArrayList<int[]> lst : map.values()) {
-                    for (int[] m : lst) {
-                        if (m[5] == 1) next[nl++] = m;
-                    }
-                }
 
-                marbles = next;
+                for (int[] m : map.values()) {
+                    next[nl++] = m;
+                }
             }
 
             System.out.println(ans == 0 ? -1 : ans);
+        }
+    }
+
+    static int getWinner(int[] o, int[] m) {
+        if (m[3] == o[3]) {
+            return o[1] > m[1] ? 0 : 1;
+        }
+        else {
+            return o[3] > m[3] ? 0 : 1;
         }
     }
 }
