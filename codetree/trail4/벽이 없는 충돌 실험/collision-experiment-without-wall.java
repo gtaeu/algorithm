@@ -51,6 +51,12 @@ public class Main {
                     int nr = r + dr[d];
                     int nc = c + dc[d];
 
+                    if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
+                        m[5] = 0;
+                        cnt--;
+                        continue;
+                    }
+
                     m[1] = nr;
                     m[2] = nc;
 
