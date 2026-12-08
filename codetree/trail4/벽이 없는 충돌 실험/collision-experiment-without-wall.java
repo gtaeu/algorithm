@@ -12,7 +12,6 @@ public class Main {
         StringTokenizer st;
 
         int T = Integer.parseInt(br.readLine());
-        board = new int[4001][4001];
         copy = new int[4001][4001];
         while (T-- > 0) {
             int n = Integer.parseInt(br.readLine());
@@ -29,7 +28,6 @@ public class Main {
                 int d = "LRDU".indexOf(st.nextToken());
 
                 marbles[i] = new int[]{i+1, r, c, w, d, 1};
-                board[r][c] = 1;
             }
 
             int cnt = 4000;
