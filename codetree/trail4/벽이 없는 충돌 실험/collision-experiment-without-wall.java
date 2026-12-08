@@ -35,8 +35,10 @@ public class Main {
             int maxDiff = Math.max(maxR - minR, maxC - minC);
             int t = 0;
             int ans = 0;
+            int cnt = n;
 
             while (maxDiff-- > 0) {
+                if (cnt == 1) break;
                 map.clear();
                 for (int[] m : marbles) {
                     if (m[5] == 0) continue;
@@ -51,6 +53,7 @@ public class Main {
 
                     if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
                         m[5] = 0;
+                        cnt--;
                         continue;
                     }
 
@@ -66,6 +69,7 @@ public class Main {
                         temp.sort((o1, o2) -> o1[3] == o2[3] ? Integer.compare(o2[0], o1[0]) : Integer.compare(o2[3], o1[3]));
                         for (int i = 1; i < temp.size(); i++) {
                             temp.get(i)[5] = 0;
+                            cnt--;
                         }
                     }
                 }
@@ -85,6 +89,7 @@ public class Main {
 
                     if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
                         m[5] = 0;
+                        cnt--;
                         continue;
                     }
 
@@ -100,6 +105,7 @@ public class Main {
                         temp.sort((o1, o2) -> o1[3] == o2[3] ? Integer.compare(o2[0], o1[0]) : Integer.compare(o2[3], o1[3]));
                         for (int i = 1; i < temp.size(); i++) {
                             temp.get(i)[5] = 0;
+                            cnt--;
                         }
                     }
                 }
