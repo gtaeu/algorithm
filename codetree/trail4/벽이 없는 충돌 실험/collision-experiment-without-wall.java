@@ -3,43 +3,41 @@ import java.io.*;
 
 public class Main {
 
+    static int[][] board, copy;
     static int[] dr = {-1, 1, 0, 0};
     static int[] dc = {0, 0, -1, 1};
-    
+
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st;
 
         int T = Integer.parseInt(br.readLine());
+        board = new int[4001][4001];
+        copy = new int[4001][4001];
         while (T-- > 0) {
             int n = Integer.parseInt(br.readLine());
-            int[][] marbles = new int[n][6];
-            HashMap<Integer, int[]> map = new HashMap<>();
-            int maxR = -2000, minR = 2000, maxC = -2000, minC = 2000;
+            int[][] marbles = new int[n][];
+            int len = n;
+
             for (int i = 0; i < n; i++) {
                 st = new StringTokenizer(br.readLine());
                 int r = Integer.parseInt(st.nextToken());
                 int c = Integer.parseInt(st.nextToken());
+                r += 1000; c += 1000;
+                r *= 2; c *= 2;
                 int w = Integer.parseInt(st.nextToken());
                 int d = "LRDU".indexOf(st.nextToken());
-                r *= 2; c *= 2;
-                int[] m = new int[]{i+1, r, c, w, d, 1};
-                marbles[i] = m; // 번호,r,c,무게,방향,생존
-                maxR = Math.max(maxR, r);
-                minR = Math.min(minR, r);
-                maxC = Math.max(maxC, c);
-                minC = Math.min(minC, c);
+
+                marbles[i] = new int[]{i+1, r, c, w, d, 1};
+                board[r][c] = 1;
             }
 
-            int maxDiff = Math.max(maxR - minR, maxC - minC);
-            int t = 0;
+            int cnt = 4000;
             int ans = 0;
-            int cnt = n;
-
-            while (maxDiff-- > 0) {
-                if (cnt <= 1) break;
-                map.clear();
+            int t = 0;
+            while (len > 1 && cnt-- > 0) {
                 t++;
+                HashSet<int[]> set = new HashSet<>();
                 for (int[] m : marbles) {
                     if (m[5] == 0) continue;
 
@@ -52,39 +50,60 @@ public class Main {
                     int nr = r + dr[d];
                     int nc = c + dc[d];
 
-                    if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
+                    m[1] = nr;
+                    m[2] = nc;
+                    if (m[1] < 0 || m[2] < 0 || m[1] > 4000 || m[2] > 4000) {
                         m[5] = 0;
-                        cnt--;
+                        len--;
                         continue;
                     }
 
-                    m[1] = nr;
-                    m[2] = nc;
+                    copy[m[1]][m[2]]++;
+                    if (copy[m[1]][m[2]] > 1) {
+                        set.add(new int[]{m[1], m[2]});
+                    }
+                }
 
-                    if (map.containsKey(nr * 10000 + nc)) {
-                        ans = t;
-                        cnt--;
-                        int[] o = map.get(nr * 10000 + nc);
-                        int res = getWinner(o, m);
-                        if (res == 1) {
-                            map.put(nr * 10000 + nc, m);
-                            o[5] = 0;
+                for (int[] loc : set) {
+                    int r = loc[0];
+                    int c = loc[1];
+                    int[] o = null;
+
+                    for (int[] m : marbles) {
+                        if (r == m[1] && c == m[2]) {
+                            if (o == null) {
+                                o = m;
+                            }
+                            else {
+                                len--;
+                                ans = t;
+                                if (getWinner(o, m) == 1) {
+                                    o[5] = 0;
+                                    o = m;
+                                }
+                                else {
+                                    m[5] = 0;
+                                }
+                            }
                         }
-                        else m[5] = 0;
                     }
-                    else {
-                        map.put(nr * 10000 + nc, m);
+
+                    int[][] temp = new int[len][];
+                    int idx = 0;
+
+                    for (int[] m : marbles) {
+                        if (m[5] == 1) {
+                            temp[idx++] = m;
+                            copy[m[0]][m[1]] = 0;
+                        }
                     }
+
+                    marbles = temp;
+                    
+                    
                 }
 
-                int[][] next = new int[cnt][];
-                int nl = 0;
 
-                for (int[] m : map.values()) {
-                    next[nl++] = m;
-                }
-
-                marbles = next;
             }
 
             System.out.println(ans == 0 ? -1 : ans);
@@ -92,11 +111,11 @@ public class Main {
     }
 
     static int getWinner(int[] o, int[] m) {
-        if (m[3] == o[3]) {
-            return o[0] > m[0] ? 0 : 1;
+        if (o[3] == m[3]) {
+            return m[0] > o[0] ? 1 : 0;
         }
         else {
-            return o[3] > m[3] ? 0 : 1;
+            return m[3] > o[3] ? 1 : 0;
         }
     }
 }
