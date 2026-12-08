@@ -38,7 +38,7 @@ public class Main {
             int cnt = n;
 
             while (maxDiff-- > 0) {
-                if (cnt == 1) break;
+                if (cnt <= 1) break;
                 map.clear();
                 for (int[] m : marbles) {
                     if (m[5] == 0) continue;
@@ -74,7 +74,7 @@ public class Main {
                     }
                 }
                 
-
+                if (cnt <= 1) break;
                 map.clear();
                 for (int[] m : marbles) {
                     if (m[5] == 0) continue;
