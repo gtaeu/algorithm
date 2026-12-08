@@ -96,6 +96,11 @@ public class Main {
                             temp[idx++] = m;
                             copy[m[1]][m[2]] = 0;
                         }
+                        else {
+                            if (!(m[1] < 0 || m[2] < 0 || m[1] > 4000 || m[2] > 4000)) {
+                                copy[m[1]][m[2]] = 0;
+                            }
+                        }
                     }
 
                 marbles = temp;
