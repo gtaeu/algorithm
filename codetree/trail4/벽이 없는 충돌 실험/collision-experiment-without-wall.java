@@ -49,6 +49,11 @@ public class Main {
                     m[1] = nr;
                     m[2] = nc;
 
+                    if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
+                        m[5] = 0;
+                        continue;
+                    }
+
                     map.computeIfAbsent(nr + " " + nc, k -> new ArrayList<>()).add(m);
                 }
 
@@ -77,6 +82,11 @@ public class Main {
 
                     m[1] = nr;
                     m[2] = nc;
+
+                    if (nr < minR || nc < minC || nr > maxR || nc > maxC) {
+                        m[5] = 0;
+                        continue;
+                    }
 
                     map.computeIfAbsent(nr + " " + nc, k -> new ArrayList<>()).add(m);
                 }
