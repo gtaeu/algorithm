@@ -87,23 +87,18 @@ public class Main {
                             }
                         }
                     }
-
-                    int[][] temp = new int[len][];
+                }
+                int[][] temp = new int[len][];
                     int idx = 0;
 
                     for (int[] m : marbles) {
                         if (m[5] == 1) {
                             temp[idx++] = m;
-                            copy[m[0]][m[1]] = 0;
+                            copy[m[1]][m[2]] = 0;
                         }
                     }
 
-                    marbles = temp;
-                    
-                    
-                }
-
-
+                marbles = temp;
             }
 
             System.out.println(ans == 0 ? -1 : ans);
