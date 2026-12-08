@@ -76,6 +76,8 @@ public class Main {
                 for (int[] m : map.values()) {
                     next[nl++] = m;
                 }
+
+                marbles = next;
             }
 
             System.out.println(ans == 0 ? -1 : ans);
@@ -84,7 +86,7 @@ public class Main {
 
     static int getWinner(int[] o, int[] m) {
         if (m[3] == o[3]) {
-            return o[1] > m[1] ? 0 : 1;
+            return o[0] > m[0] ? 0 : 1;
         }
         else {
             return o[3] > m[3] ? 0 : 1;
