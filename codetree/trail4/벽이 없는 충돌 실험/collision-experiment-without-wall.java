@@ -109,6 +109,16 @@ public class Main {
                         }
                     }
                 }
+
+                int[][] next = new int[cnt][6];
+                int nl = 0;
+                for (ArrayList<int[]> lst : map.values()) {
+                    for (int[] m : lst) {
+                        if (m[5] == 1) next[nl++] = m;
+                    }
+                }
+
+                marbles = next;
             }
 
             System.out.println(ans == 0 ? -1 : ans);
